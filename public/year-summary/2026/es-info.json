@@ -1,0 +1,318 @@
+{
+	"all": {
+		"best": {
+			"word": "chico",
+			"letters": 21
+		},
+		"worst": {
+			"word": "alcanzar",
+			"letters": 56
+		},
+		"totalWords": {
+			"4": 1,
+			"6": 1,
+			"8": 1,
+			"9": 1,
+			"11": 1
+		},
+		"totalLetters": {
+			"21": 1,
+			"36": 1,
+			"44": 1,
+			"50": 1,
+			"56": 1
+		},
+		"gamesPlayed": 5,
+		"medianWords": 8,
+		"medianLetters": 44
+	},
+	"activePlayers": 1,
+	"byUser": {
+		"Felonious_Gru": {
+			"results": {
+				"6": {
+					"best": {
+						"word": "defender",
+						"letters": 36
+					},
+					"worst": {
+						"word": "defender",
+						"letters": 36
+					},
+					"totalWords": {
+						"6": 1
+					},
+					"totalLetters": {
+						"36": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 6,
+					"medianLetters": 36
+				},
+				"7": {
+					"best": {
+						"word": "alcanzar",
+						"letters": 56
+					},
+					"worst": {
+						"word": "alcanzar",
+						"letters": 56
+					},
+					"totalWords": {
+						"11": 1
+					},
+					"totalLetters": {
+						"56": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 11,
+					"medianLetters": 56
+				},
+				"10": {
+					"best": {
+						"word": "cortejo",
+						"letters": 50
+					},
+					"worst": {
+						"word": "cortejo",
+						"letters": 50
+					},
+					"totalWords": {
+						"8": 1
+					},
+					"totalLetters": {
+						"50": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 8,
+					"medianLetters": 50
+				},
+				"12": {
+					"best": {
+						"word": "chico",
+						"letters": 21
+					},
+					"worst": {
+						"word": "retoño",
+						"letters": 44
+					},
+					"totalWords": {
+						"4": 1,
+						"9": 1
+					},
+					"totalLetters": {
+						"21": 1,
+						"44": 1
+					},
+					"gamesPlayed": 2,
+					"medianWords": 6.5,
+					"medianLetters": 32.5
+				},
+				"year": {
+					"best": {
+						"word": "chico",
+						"letters": 21
+					},
+					"worst": {
+						"word": "alcanzar",
+						"letters": 56
+					},
+					"totalWords": {
+						"4": 1,
+						"6": 1,
+						"8": 1,
+						"9": 1,
+						"11": 1
+					},
+					"totalLetters": {
+						"21": 1,
+						"36": 1,
+						"44": 1,
+						"50": 1,
+						"56": 1
+					},
+					"gamesPlayed": 5,
+					"medianWords": 8,
+					"medianLetters": 44
+				}
+			},
+			"dates": {
+				"2": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"6": [
+					"08.06.2026"
+				],
+				"7": [
+					"04.07.2026"
+				],
+				"10": [
+					"19.10.2026"
+				],
+				"12": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"year": [
+					"04.07.2026",
+					"19.12.2026",
+					"27.12.2026",
+					"19.10.2026",
+					"08.06.2026"
+				]
+			},
+			"worstDates": {
+				"2": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"6": [
+					"08.06.2026"
+				],
+				"7": [
+					"04.07.2026"
+				],
+				"10": [
+					"19.10.2026"
+				],
+				"12": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"year": [
+					"04.07.2026",
+					"19.12.2026",
+					"27.12.2026",
+					"19.10.2026",
+					"08.06.2026"
+				]
+			}
+		}
+	},
+	"wordsByDates": {
+		"27.12.2026": "chico",
+		"19.12.2026": "retoño",
+		"19.10.2026": "cortejo",
+		"04.07.2026": "alcanzar",
+		"08.06.2026": "defender"
+	},
+	"datesByWords": {
+		"chico": "27.12.2026",
+		"retoño": "19.12.2026",
+		"cortejo": "19.10.2026",
+		"alcanzar": "04.07.2026",
+		"defender": "08.06.2026"
+	},
+	"rankByWords": {
+		"alcanzar": {
+			"best": {
+				"word": "alcanzar",
+				"letters": 56
+			},
+			"worst": {
+				"word": "alcanzar",
+				"letters": 56
+			},
+			"totalWords": {
+				"11": 1
+			},
+			"totalLetters": {
+				"56": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 11,
+			"medianLetters": 56
+		},
+		"retoño": {
+			"best": {
+				"word": "retoño",
+				"letters": 44
+			},
+			"worst": {
+				"word": "retoño",
+				"letters": 44
+			},
+			"totalWords": {
+				"9": 1
+			},
+			"totalLetters": {
+				"44": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 9,
+			"medianLetters": 44
+		},
+		"chico": {
+			"best": {
+				"word": "chico",
+				"letters": 21
+			},
+			"worst": {
+				"word": "chico",
+				"letters": 21
+			},
+			"totalWords": {
+				"4": 1
+			},
+			"totalLetters": {
+				"21": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 4,
+			"medianLetters": 21
+		},
+		"cortejo": {
+			"best": {
+				"word": "cortejo",
+				"letters": 50
+			},
+			"worst": {
+				"word": "cortejo",
+				"letters": 50
+			},
+			"totalWords": {
+				"8": 1
+			},
+			"totalLetters": {
+				"50": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 8,
+			"medianLetters": 50
+		},
+		"defender": {
+			"best": {
+				"word": "defender",
+				"letters": 36
+			},
+			"worst": {
+				"word": "defender",
+				"letters": 36
+			},
+			"totalWords": {
+				"6": 1
+			},
+			"totalLetters": {
+				"36": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 6,
+			"medianLetters": 36
+		}
+	},
+	"hardestWords": [
+		"alcanzar",
+		"cortejo",
+		"retoño",
+		"defender",
+		"chico"
+	],
+	"bestWords": [
+		"chico",
+		"defender",
+		"retoño",
+		"cortejo",
+		"alcanzar"
+	]
+}
