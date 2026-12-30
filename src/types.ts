@@ -11,6 +11,7 @@ export enum Pane {
   Statistics = "statistics",
   YearSummary24 = "hejto-2024",
   YearSummary25 = "hejto-2025",
+  YearSummary26 = "hejto-2026",
   AboutLanguage = "about-language",
 }
 

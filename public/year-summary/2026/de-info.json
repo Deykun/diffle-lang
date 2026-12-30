@@ -1,0 +1,165 @@
+{
+	"all": {
+		"best": {
+			"word": "hardware",
+			"letters": 30
+		},
+		"worst": {
+			"word": "hardware",
+			"letters": 36
+		},
+		"totalWords": {
+			"4": 2
+		},
+		"totalLetters": {
+			"30": 1,
+			"36": 1
+		},
+		"gamesPlayed": 2,
+		"medianWords": 4,
+		"medianLetters": 33
+	},
+	"activePlayers": 2,
+	"byUser": {
+		"Seppuku": {
+			"results": {
+				"6": {
+					"best": {
+						"word": "hardware",
+						"letters": 36
+					},
+					"worst": {
+						"word": "hardware",
+						"letters": 36
+					},
+					"totalWords": {
+						"4": 1
+					},
+					"totalLetters": {
+						"36": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 4,
+					"medianLetters": 36
+				},
+				"year": {
+					"best": {
+						"word": "hardware",
+						"letters": 36
+					},
+					"worst": {
+						"word": "hardware",
+						"letters": 36
+					},
+					"totalWords": {
+						"4": 1
+					},
+					"totalLetters": {
+						"36": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 4,
+					"medianLetters": 36
+				}
+			},
+			"dates": {
+				"year": []
+			},
+			"worstDates": {
+				"6": [
+					"29.06.2026"
+				],
+				"year": [
+					"29.06.2026"
+				]
+			}
+		},
+		"Felonious_Gru": {
+			"results": {
+				"6": {
+					"best": {
+						"word": "hardware",
+						"letters": 30
+					},
+					"worst": {
+						"word": "hardware",
+						"letters": 30
+					},
+					"totalWords": {
+						"4": 1
+					},
+					"totalLetters": {
+						"30": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 4,
+					"medianLetters": 30
+				},
+				"year": {
+					"best": {
+						"word": "hardware",
+						"letters": 30
+					},
+					"worst": {
+						"word": "hardware",
+						"letters": 30
+					},
+					"totalWords": {
+						"4": 1
+					},
+					"totalLetters": {
+						"30": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 4,
+					"medianLetters": 30
+				}
+			},
+			"dates": {
+				"6": [
+					"29.06.2026"
+				],
+				"year": [
+					"29.06.2026"
+				]
+			},
+			"worstDates": {
+				"year": []
+			}
+		}
+	},
+	"wordsByDates": {
+		"29.06.2026": "hardware"
+	},
+	"datesByWords": {
+		"hardware": "29.06.2026"
+	},
+	"rankByWords": {
+		"hardware": {
+			"best": {
+				"word": "hardware",
+				"letters": 30
+			},
+			"worst": {
+				"word": "hardware",
+				"letters": 36
+			},
+			"totalWords": {
+				"4": 2
+			},
+			"totalLetters": {
+				"30": 1,
+				"36": 1
+			},
+			"gamesPlayed": 2,
+			"medianWords": 4,
+			"medianLetters": 33
+		}
+	},
+	"hardestWords": [
+		"hardware"
+	],
+	"bestWords": [
+		"hardware"
+	]
+}
