@@ -1,8 +1,15 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 import {
-  RootState, RootGameState, ToastType, UsedLettersByType, EasterDays, GameStatus, GameMode, FlatAffixes,
-} from '@common-types';
+  RootState,
+  RootGameState,
+  ToastType,
+  UsedLettersByType,
+  EasterDays,
+  GameStatus,
+  GameMode,
+  FlatAffixes,
+} from "@common-types";
 
 import {
   WINNING_WORD_IS_CONSIDER_LONG_AFTER_X_LATERS,
@@ -12,32 +19,35 @@ import {
   WORD_MAXLENGTH,
   WORD_IS_CONSIDER_LONG_AFTER_X_LETTERS,
   UPDATE_BLOCK_DAILY,
-} from '@const';
+} from "@const";
 
 import {
   getNow,
   getTimeUpdateFromTimeStamp,
   getYesterdaysStamp,
-} from '@utils/date';
+} from "@utils/date";
 import {
   getLocalStorageKeyForGame,
   getLocalStorageKeyForDailyStamp,
-} from '@utils/game';
+} from "@utils/game";
 import {
   getStreak,
   saveStreak,
   getStatistic,
   saveStatistic,
   mergeLettersData,
-} from '@utils/statistics';
-import { getHasSpecialCharacters } from '@utils/normilzeWord';
+} from "@utils/statistics";
+import { getHasSpecialCharacters } from "@utils/normilzeWord";
 
-import { getInitMode } from '@api/getInit';
-import getWordReport, { getWordReportForMultipleWords, WordReport } from '@api/getWordReport';
-import { mergeFlatAffixes } from '@api/helpers';
-import getWordToGuess, { getCatalogInfo } from '@api/getWordToGuess';
+import { getInitMode } from "@api/getInit";
+import getWordReport, {
+  getWordReportForMultipleWords,
+  WordReport,
+} from "@api/getWordReport";
+import { mergeFlatAffixes } from "@api/helpers";
+import getWordToGuess, { getCatalogInfo } from "@api/getWordToGuess";
 
-import { setToast, track } from '@store/appSlice';
+import { setToast, track } from "@store/appSlice";
 import {
   selectIsWon,
   selectIsLost,
@@ -45,15 +55,15 @@ import {
   selectWordToGuess,
   selectKeyboardUsagePercentage,
   selectGuessesStatsForLetters,
-} from '@store/selectors';
+} from "@store/selectors";
 
 const getInitialState = (): RootGameState => ({
   language: undefined,
   mode: getInitMode(),
   today: getNow().stamp,
-  wordToGuess: '',
+  wordToGuess: "",
   caretShift: 0,
-  wordToSubmit: '',
+  wordToSubmit: "",
   status: GameStatus.Unset,
   letters: { correct: {}, incorrect: {}, position: {} },
   guesses: [],
@@ -65,21 +75,21 @@ const getInitialState = (): RootGameState => ({
   isErrorLoading: false,
   lastUpdateTime: 0,
   durationMS: 0,
-  lastWordAddedToStatitstic: '',
+  lastWordAddedToStatitstic: "",
   flatAffixes: {
-    start: '',
+    start: "",
     notStart: [],
     middle: [],
     correctOrders: [],
     notCorrectOrders: [],
     notEnd: [],
-    end: '',
+    end: "",
     needsALetterBetween: [],
   },
 });
 
 const resetGame = (state: RootGameState, wordToGuess: string) => {
-  state.wordToSubmit = '';
+  state.wordToSubmit = "";
   state.wordToGuess = wordToGuess;
   state.caretShift = 0;
   state.guesses = [];
@@ -96,13 +106,13 @@ const resetGame = (state: RootGameState, wordToGuess: string) => {
   state.lastUpdateTime = 0;
   state.durationMS = 0;
   state.flatAffixes = {
-    start: '',
+    start: "",
     notStart: [],
     middle: [],
     correctOrders: [],
     notCorrectOrders: [],
     notEnd: [],
-    end: '',
+    end: "",
     needsALetterBetween: [],
   };
 };
@@ -113,17 +123,14 @@ const updatePassedTimeInState = (state: RootGameState) => {
     return;
   }
 
-  const {
-    now,
-    timePassed,
-  } = getTimeUpdateFromTimeStamp(state.lastUpdateTime);
+  const { now, timePassed } = getTimeUpdateFromTimeStamp(state.lastUpdateTime);
 
   state.lastUpdateTime = now;
   state.durationMS += timePassed;
 };
 
 export const resetEasterDays = createAsyncThunk(
-  'game/resetEasterDays',
+  "game/resetEasterDays",
   async (_, { getState, rejectWithValue }) => {
     const state = getState() as RootState;
 
@@ -143,13 +150,14 @@ export const resetEasterDays = createAsyncThunk(
 );
 
 export const submitAnswer = createAsyncThunk(
-  'game/submitAnswer',
+  "game/submitAnswer",
   async (_, { dispatch, getState }) => {
     const state = getState() as RootState;
 
     const lang = state.game.language;
 
-    const isLoading = !lang || state.game.isProcessing || state.game.isLoadingGame;
+    const isLoading =
+      !lang || state.game.isProcessing || state.game.isLoadingGame;
 
     if (isLoading) {
       return { isError: true, type: SUBMIT_ERRORS.ALREADY_PROCESSING };
@@ -161,17 +169,17 @@ export const submitAnswer = createAsyncThunk(
     }
 
     const { wordToSubmit } = state.game;
-    if (wordToSubmit.includes(' ')) {
-      dispatch(setToast({ text: 'game.spacesRemoved' }));
+    if (wordToSubmit.includes(" ")) {
+      dispatch(setToast({ text: "game.spacesRemoved" }));
 
       return { isError: true, type: SUBMIT_ERRORS.HAS_SPACE };
     }
 
-    if (state.game.guesses.some(({ word }) => word === wordToSubmit)) {
-      dispatch(setToast({ text: 'game.wordAlreadyUsed' }));
+    // if (state.game.guesses.some(({ word }) => word === wordToSubmit)) {
+    //   dispatch(setToast({ text: 'game.wordAlreadyUsed' }));
 
-      return { isError: true, type: SUBMIT_ERRORS.ALREADY_SUBMITED };
-    }
+    //   return { isError: true, type: SUBMIT_ERRORS.ALREADY_SUBMITED };
+    // }
 
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     dispatch(gameSlice.actions.setProcessing(true));
@@ -179,20 +187,38 @@ export const submitAnswer = createAsyncThunk(
     const { wordToGuess, letters } = state.game;
     const wordIndex = state.game.guesses.length;
 
-    const result = await getWordReport(wordToGuess, wordToSubmit, { wordIndex, lang, wordsLetters: letters });
+    const result = await getWordReport(wordToGuess, wordToSubmit, {
+      wordIndex,
+      lang,
+      wordsLetters: letters,
+    });
 
-    const isWordDoesNotExistError = result.isError && result.type === SUBMIT_ERRORS.WORD_DOES_NOT_EXIST;
+    const isWordDoesNotExistError =
+      result.isError && result.type === SUBMIT_ERRORS.WORD_DOES_NOT_EXIST;
     if (isWordDoesNotExistError) {
-      dispatch(setToast({ text: 'game.isNotInDictionary' }));
+      dispatch(setToast({ text: "game.isNotInDictionary" }));
 
-      dispatch(track({ name: `word_${lang}_not_in_dictionary`, params: { word: wordToSubmit } }));
+      dispatch(
+        track({
+          name: `word_${lang}_not_in_dictionary`,
+          params: { word: wordToSubmit },
+        }),
+      );
     } else {
-      dispatch(track({ name: `word_${lang}_in_dictionary`, params: { word: wordToSubmit } }));
+      dispatch(
+        track({
+          name: `word_${lang}_in_dictionary`,
+          params: { word: wordToSubmit },
+        }),
+      );
     }
 
-    const isWordFetchError = result.isError && result.type === SUBMIT_ERRORS.WORD_FETCH_ERROR;
+    const isWordFetchError =
+      result.isError && result.type === SUBMIT_ERRORS.WORD_FETCH_ERROR;
     if (isWordFetchError) {
-      dispatch(setToast({ type: ToastType.Incorrect, text: 'common.fetchError' }));
+      dispatch(
+        setToast({ type: ToastType.Incorrect, text: "common.fetchError" }),
+      );
     }
 
     return result;
@@ -200,38 +226,44 @@ export const submitAnswer = createAsyncThunk(
 );
 
 export const restoreGameState = createAsyncThunk(
-  'game/restoreGameState',
-  async ({
-    localStorageKeyForGame,
-    gameMode,
-    gameLanguage,
-    status,
-    wordToGuess,
-    guessesWords = [],
-    rejectedWords = [],
-    lastUpdateTime,
-    durationMS,
-  }: {
-    localStorageKeyForGame: string,
-    gameMode: GameMode,
-    gameLanguage: string,
-    status?: GameStatus,
-    wordToGuess: string,
-    guessesWords: string[],
-    rejectedWords: string[],
-    lastUpdateTime: number,
-    durationMS: number,
-  }, { dispatch, rejectWithValue }) => {
+  "game/restoreGameState",
+  async (
+    {
+      localStorageKeyForGame,
+      gameMode,
+      gameLanguage,
+      status,
+      wordToGuess,
+      guessesWords = [],
+      rejectedWords = [],
+      lastUpdateTime,
+      durationMS,
+    }: {
+      localStorageKeyForGame: string;
+      gameMode: GameMode;
+      gameLanguage: string;
+      status?: GameStatus;
+      wordToGuess: string;
+      guessesWords: string[];
+      rejectedWords: string[];
+      lastUpdateTime: number;
+      durationMS: number;
+    },
+    { dispatch, rejectWithValue },
+  ) => {
     if (!wordToGuess) {
       return rejectWithValue(SUBMIT_ERRORS.EMPTY_WORD_TO_GUESS);
     }
 
-    const {
-      hasError, isWon, results, wordsLetters, flatAffixes,
-    } = await getWordReportForMultipleWords(wordToGuess, guessesWords, { lang: gameLanguage });
+    const { hasError, isWon, results, wordsLetters, flatAffixes } =
+      await getWordReportForMultipleWords(wordToGuess, guessesWords, {
+        lang: gameLanguage,
+      });
 
     if (hasError) {
-      dispatch(setToast({ type: ToastType.Incorrect, text: 'game.restoreError' }));
+      dispatch(
+        setToast({ type: ToastType.Incorrect, text: "game.restoreError" }),
+      );
 
       if (localStorageKeyForGame) {
         localStorage.removeItem(localStorageKeyForGame);
@@ -242,7 +274,8 @@ export const restoreGameState = createAsyncThunk(
 
     const { easterEggDays = {} } = await getCatalogInfo(gameLanguage);
 
-    const statusToReturn = status ?? (isWon ? GameStatus.Won : GameStatus.Guessing);
+    const statusToReturn =
+      status ?? (isWon ? GameStatus.Won : GameStatus.Guessing);
 
     return {
       gameMode,
@@ -260,7 +293,7 @@ export const restoreGameState = createAsyncThunk(
 );
 
 export const loseGame = createAsyncThunk(
-  'game/loseGame',
+  "game/loseGame",
   async (_, { dispatch, getState, rejectWithValue }) => {
     const state = getState() as RootState;
 
@@ -271,7 +304,10 @@ export const loseGame = createAsyncThunk(
 
     const gameMode = state.game.mode;
 
-    const localStorageKeyForGame = getLocalStorageKeyForGame({ gameLanguage, gameMode });
+    const localStorageKeyForGame = getLocalStorageKeyForGame({
+      gameLanguage,
+      gameMode,
+    });
 
     const isDailyMode = gameMode === GameMode.Daily;
     if (isDailyMode) {
@@ -282,11 +318,16 @@ export const loseGame = createAsyncThunk(
 
     const isPracticeMode = gameMode === GameMode.Practice;
     if (isPracticeMode) {
-      const isInRightModeAndNotEnded = state.game.mode === GameMode.Practice && state.game.status === GameStatus.Guessing;
-      const canBeGivenUp = isInRightModeAndNotEnded && state.game.guesses.length > 0;
+      const isInRightModeAndNotEnded =
+        state.game.mode === GameMode.Practice &&
+        state.game.status === GameStatus.Guessing;
+      const canBeGivenUp =
+        isInRightModeAndNotEnded && state.game.guesses.length > 0;
 
       if (!canBeGivenUp) {
-        dispatch(setToast({ text: 'game.givingUpIsNotPossible', timeoutSeconds: 3 }));
+        dispatch(
+          setToast({ text: "game.givingUpIsNotPossible", timeoutSeconds: 3 }),
+        );
 
         return rejectWithValue(GIVE_UP_ERRORS.WRONG_MODE);
       }
@@ -297,7 +338,7 @@ export const loseGame = createAsyncThunk(
 );
 
 export const loadGame = createAsyncThunk(
-  'game/loadGame',
+  "game/loadGame",
   async (_, { dispatch, getState }) => {
     const state = getState() as RootState;
     const wordToGuess = selectWordToGuess(state);
@@ -317,15 +358,20 @@ export const loadGame = createAsyncThunk(
     const todayStamp = state.game.today;
 
     if (!wordToGuess) {
-      const localStorageKeyForGame = getLocalStorageKeyForGame({ gameLanguage, gameMode });
+      const localStorageKeyForGame = getLocalStorageKeyForGame({
+        gameLanguage,
+        gameMode,
+      });
       const storedState = localStorage.getItem(localStorageKeyForGame);
 
-      const localStorageKeyForDailyStamp = getLocalStorageKeyForDailyStamp({ gameLanguage });
+      const localStorageKeyForDailyStamp = getLocalStorageKeyForDailyStamp({
+        gameLanguage,
+      });
       const lastDailyStamp = localStorage.getItem(localStorageKeyForDailyStamp);
 
       if (storedState) {
         const {
-          wordToGuess: lastWordToGuess = '',
+          wordToGuess: lastWordToGuess = "",
           status,
           guessesWords = [],
           rejectedWords = [],
@@ -342,32 +388,38 @@ export const loadGame = createAsyncThunk(
             localStorage.removeItem(localStorageKeyForGame);
 
             if (lastDailyStamp) {
-              const isLostGame = guessesWords.length > 0 && !guessesWords.includes(lastWordToGuess);
+              const isLostGame =
+                guessesWords.length > 0 &&
+                !guessesWords.includes(lastWordToGuess);
 
               if (isLostGame) {
-                dispatch(setToast({
-                  text: 'game.dailyGameLostToast',
-                  params: {
-                    dailyStamp: lastDailyStamp,
-                    word: lastWordToGuess.toUpperCase(),
-                  },
-                }));
+                dispatch(
+                  setToast({
+                    text: "game.dailyGameLostToast",
+                    params: {
+                      dailyStamp: lastDailyStamp,
+                      word: lastWordToGuess.toUpperCase(),
+                    },
+                  }),
+                );
 
                 /*
                     Stats are saved directly from the state,
                     so we set the state, save the stats, and reset the state.
                 */
-                await dispatch(restoreGameState({
-                  localStorageKeyForGame,
-                  gameMode,
-                  gameLanguage,
-                  status: GameStatus.Lost,
-                  wordToGuess: lastWordToGuess,
-                  guessesWords,
-                  rejectedWords,
-                  lastUpdateTime,
-                  durationMS,
-                }));
+                await dispatch(
+                  restoreGameState({
+                    localStorageKeyForGame,
+                    gameMode,
+                    gameLanguage,
+                    status: GameStatus.Lost,
+                    wordToGuess: lastWordToGuess,
+                    guessesWords,
+                    rejectedWords,
+                    lastUpdateTime,
+                    durationMS,
+                  }),
+                );
 
                 await dispatch(saveEndedGame());
               }
@@ -380,17 +432,19 @@ export const loadGame = createAsyncThunk(
             }
           }
 
-          await dispatch(restoreGameState({
-            localStorageKeyForGame,
-            gameMode,
-            gameLanguage,
-            wordToGuess: lastWordToGuess,
-            status,
-            guessesWords,
-            rejectedWords,
-            lastUpdateTime,
-            durationMS,
-          }));
+          await dispatch(
+            restoreGameState({
+              localStorageKeyForGame,
+              gameMode,
+              gameLanguage,
+              wordToGuess: lastWordToGuess,
+              status,
+              guessesWords,
+              rejectedWords,
+              lastUpdateTime,
+              durationMS,
+            }),
+          );
 
           return;
         }
@@ -405,7 +459,7 @@ export const loadGame = createAsyncThunk(
 );
 
 export const saveEndedGame = createAsyncThunk(
-  'game/saveEndedGame',
+  "game/saveEndedGame",
   async (_, { getState, dispatch, rejectWithValue }) => {
     const state = getState() as RootState;
 
@@ -438,16 +492,22 @@ export const saveEndedGame = createAsyncThunk(
     }
 
     // We don't break streak for people that couldn't finish because of service mode screen
-    const wasGameBlockedByUpdate = gameMode === GameMode.Daily && [getNow().stamp, getYesterdaysStamp()].includes(UPDATE_BLOCK_DAILY);
+    const wasGameBlockedByUpdate =
+      gameMode === GameMode.Daily &&
+      [getNow().stamp, getYesterdaysStamp()].includes(UPDATE_BLOCK_DAILY);
     if (wasGameBlockedByUpdate) {
       return rejectWithValue(false);
     }
 
-    const isShort = wordToGuess.length <= WINNING_WORD_IS_CONSIDER_LONG_AFTER_X_LATERS;
+    const isShort =
+      wordToGuess.length <= WINNING_WORD_IS_CONSIDER_LONG_AFTER_X_LATERS;
     const hasSpecialCharacters = getHasSpecialCharacters(wordToGuess);
 
     const statisticToUpdate = getStatistic({
-      gameLanguage, gameMode, hasSpecialCharacters, isShort,
+      gameLanguage,
+      gameMode,
+      hasSpecialCharacters,
+      isShort,
     });
 
     const isAlreadySaved = wordToGuess === statisticToUpdate.lastGame?.word;
@@ -458,21 +518,29 @@ export const saveEndedGame = createAsyncThunk(
     const globalStreakToUpdate = getStreak({ gameLanguage });
     const gameModeToUpdate = getStreak({ gameLanguage, gameMode });
 
-    const streakKeyToIncrease = isWon ? 'wonStreak' : 'lostStreak';
-    const streakKeyForRecord = isWon ? 'bestStreak' : 'worstStreak';
-    const streakKeyToReset = isWon ? 'lostStreak' : 'wonStreak';
+    const streakKeyToIncrease = isWon ? "wonStreak" : "lostStreak";
+    const streakKeyForRecord = isWon ? "bestStreak" : "worstStreak";
+    const streakKeyToReset = isWon ? "lostStreak" : "wonStreak";
 
     globalStreakToUpdate[streakKeyToReset] = 0;
     gameModeToUpdate[streakKeyToReset] = 0;
 
     globalStreakToUpdate[streakKeyToIncrease] += 1;
-    if (globalStreakToUpdate[streakKeyToIncrease] > globalStreakToUpdate[streakKeyForRecord]) {
-      globalStreakToUpdate[streakKeyForRecord] = globalStreakToUpdate[streakKeyToIncrease];
+    if (
+      globalStreakToUpdate[streakKeyToIncrease] >
+      globalStreakToUpdate[streakKeyForRecord]
+    ) {
+      globalStreakToUpdate[streakKeyForRecord] =
+        globalStreakToUpdate[streakKeyToIncrease];
     }
 
     gameModeToUpdate[streakKeyToIncrease] += 1;
-    if (gameModeToUpdate[streakKeyToIncrease] > gameModeToUpdate[streakKeyForRecord]) {
-      gameModeToUpdate[streakKeyForRecord] = gameModeToUpdate[streakKeyToIncrease];
+    if (
+      gameModeToUpdate[streakKeyToIncrease] >
+      gameModeToUpdate[streakKeyForRecord]
+    ) {
+      gameModeToUpdate[streakKeyForRecord] =
+        gameModeToUpdate[streakKeyToIncrease];
     }
 
     saveStreak({ gameLanguage }, globalStreakToUpdate);
@@ -480,7 +548,11 @@ export const saveEndedGame = createAsyncThunk(
 
     if (!statisticToUpdate.lastGame) {
       statisticToUpdate.lastGame = {
-        word: 'Hey ;)', letters: 0, words: 0, rejectedWords: 0, durationMS: 0,
+        word: "Hey ;)",
+        letters: 0,
+        words: 0,
+        rejectedWords: 0,
+        durationMS: 0,
       };
     }
 
@@ -497,15 +569,23 @@ export const saveEndedGame = createAsyncThunk(
 
     if (isLost) {
       statisticToUpdate.totals.lost += 1;
-      dispatch(track({ name: `lost_${gameLanguage}_${gameMode}`, params: { timeStamp: todayStamp, wordToGuess, words: guesses.length } }));
+      dispatch(
+        track({
+          name: `lost_${gameLanguage}_${gameMode}`,
+          params: { timeStamp: todayStamp, wordToGuess, words: guesses.length },
+        }),
+      );
     } else if (isWon) {
       const keyboardUsagePercentage = selectKeyboardUsagePercentage(state);
       const totalGamesStored = statisticToUpdate.totals.won;
-      const weightedKeyboardNumerator = (totalGamesStored * statisticToUpdate.letters.keyboardUsed) + keyboardUsagePercentage;
+      const weightedKeyboardNumerator =
+        totalGamesStored * statisticToUpdate.letters.keyboardUsed +
+        keyboardUsagePercentage;
 
-      const weightedKeyboarUsagePercentage = weightedKeyboardNumerator > 0
-        ? Math.round(weightedKeyboardNumerator / (totalGamesStored + 1))
-        : 0;
+      const weightedKeyboarUsagePercentage =
+        weightedKeyboardNumerator > 0
+          ? Math.round(weightedKeyboardNumerator / (totalGamesStored + 1))
+          : 0;
 
       const { words, letters, subtotals } = selectGuessesStatsForLetters(state);
 
@@ -538,7 +618,8 @@ export const saveEndedGame = createAsyncThunk(
       statisticToUpdate.letters.correct += subtotals.correct;
       statisticToUpdate.letters.position += subtotals.position;
       statisticToUpdate.letters.incorrect += subtotals.incorrect;
-      statisticToUpdate.letters.typedKnownIncorrect += subtotals.typedKnownIncorrect;
+      statisticToUpdate.letters.typedKnownIncorrect +=
+        subtotals.typedKnownIncorrect;
 
       const [firstWord, secondWord] = guesses;
 
@@ -554,27 +635,35 @@ export const saveEndedGame = createAsyncThunk(
 
       statisticToUpdate.secondWord.letters += secondWord.word.length;
 
-      dispatch(track({
-        name: `won_${gameLanguage}_${gameMode}`,
-        params: {
-          timeStamp: todayStamp,
-          wordToGuess,
-          words,
-          letters,
-        },
-      }));
+      dispatch(
+        track({
+          name: `won_${gameLanguage}_${gameMode}`,
+          params: {
+            timeStamp: todayStamp,
+            wordToGuess,
+            words,
+            letters,
+          },
+        }),
+      );
     }
 
-    saveStatistic({
-      gameLanguage, gameMode, hasSpecialCharacters, isShort,
-    }, statisticToUpdate);
+    saveStatistic(
+      {
+        gameLanguage,
+        gameMode,
+        hasSpecialCharacters,
+        isShort,
+      },
+      statisticToUpdate,
+    );
 
     return true;
   },
 );
 
 const gameSlice = createSlice({
-  name: 'game',
+  name: "game",
   initialState: getInitialState(),
   reducers: {
     setGameLanguage(state, action) {
@@ -586,7 +675,7 @@ const gameSlice = createSlice({
         state.mode = GameMode.Daily;
       }
 
-      resetGame(state, '');
+      resetGame(state, "");
     },
     setGameMode(state, action) {
       const gameMode = action.payload;
@@ -603,13 +692,13 @@ const gameSlice = createSlice({
       state.wordToSubmit = wordToSubmit;
 
       state.status = wordToSubmit ? GameStatus.Guessing : GameStatus.Unset;
-      state.wordToSubmit = '';
+      state.wordToSubmit = "";
       state.caretShift = 0;
 
       state.letters = {
-        correct: { },
-        incorrect: { },
-        position: { },
+        correct: {},
+        incorrect: {},
+        position: {},
       };
     },
     setCaretShift(state, action) {
@@ -618,7 +707,7 @@ const gameSlice = createSlice({
 
       const newCaretShiftClamped = Math.max(
         Math.min(newCaretShift, 0),
-        -(state.wordToSubmit.length),
+        -state.wordToSubmit.length,
       );
 
       state.caretShift = newCaretShiftClamped;
@@ -636,26 +725,29 @@ const gameSlice = createSlice({
 
       const typed = action.payload;
 
-      if (typed === 'arrowup' || typed === 'arrowdown') {
+      if (typed === "arrowup" || typed === "arrowdown") {
         if (state.guesses.length > 0) {
           const currentWordToSubmit = state.wordToSubmit;
-          const currentWordIndexInGuesses = currentWordToSubmit === ''
-            ? state.guesses.length
-            : state.guesses.findIndex(({ word }) => word === currentWordToSubmit);
+          const currentWordIndexInGuesses =
+            currentWordToSubmit === ""
+              ? state.guesses.length
+              : state.guesses.findIndex(
+                  ({ word }) => word === currentWordToSubmit,
+                );
 
           const hasWordToSet = currentWordIndexInGuesses >= 0;
           if (!hasWordToSet) {
             return;
           }
 
-          const shiftIncrease = typed === 'arrowup' ? -1 : 1;
+          const shiftIncrease = typed === "arrowup" ? -1 : 1;
           const targetIndex = currentWordIndexInGuesses + shiftIncrease;
           const shouldRemoveWord = state.guesses.length === targetIndex;
 
           state.caretShift = 0;
 
           if (shouldRemoveWord) {
-            state.wordToSubmit = '';
+            state.wordToSubmit = "";
           } else if (state.guesses[targetIndex]) {
             const { word } = state.guesses[targetIndex];
 
@@ -668,32 +760,35 @@ const gameSlice = createSlice({
         return;
       }
 
-      if (typed === 'arrowleft') {
-        state.caretShift = Math.max(state.caretShift - 1, -(state.wordToSubmit.length));
+      if (typed === "arrowleft") {
+        state.caretShift = Math.max(
+          state.caretShift - 1,
+          -state.wordToSubmit.length,
+        );
 
         return;
       }
 
-      if (typed === 'home') {
+      if (typed === "home") {
         state.caretShift = -state.wordToSubmit.length;
 
         return;
       }
 
-      if (typed === 'arrowright') {
+      if (typed === "arrowright") {
         state.caretShift = Math.min(state.caretShift + 1, 0);
 
         return;
       }
 
-      if (typed === 'end') {
+      if (typed === "end") {
         state.caretShift = 0;
 
         return;
       }
 
-      if (typed === 'backspace' || typed === 'delete') {
-        const isDelete = typed === 'delete';
+      if (typed === "backspace" || typed === "delete") {
+        const isDelete = typed === "delete";
 
         if (state.caretShift === 0) {
           if (isDelete) {
@@ -705,21 +800,27 @@ const gameSlice = createSlice({
         } else {
           const deleteModificator = isDelete ? 1 : 0;
 
-          const position = state.wordToSubmit.length + state.caretShift + deleteModificator;
-          state.wordToSubmit = state.wordToSubmit.substring(0, position - 1)
-            + state.wordToSubmit.substring(position, state.wordToSubmit.length);
+          const position =
+            state.wordToSubmit.length + state.caretShift + deleteModificator;
+          state.wordToSubmit =
+            state.wordToSubmit.substring(0, position - 1) +
+            state.wordToSubmit.substring(position, state.wordToSubmit.length);
 
           if (isDelete) {
             state.caretShift += 1;
           }
         }
 
-        state.caretShift = Math.max(state.caretShift, -(state.wordToSubmit.length));
+        state.caretShift = Math.max(
+          state.caretShift,
+          -state.wordToSubmit.length,
+        );
 
         return;
       }
 
-      const { allowedKeys = [], maxWordLength: maxWordLengthForLanguage } = SUPPORTED_DICTIONARY_BY_LANG[gameLanguage] || {};
+      const { allowedKeys = [], maxWordLength: maxWordLengthForLanguage } =
+        SUPPORTED_DICTIONARY_BY_LANG[gameLanguage] || {};
 
       if (allowedKeys.includes(typed)) {
         const maxwordLengt = maxWordLengthForLanguage || WORD_MAXLENGTH;
@@ -727,7 +828,7 @@ const gameSlice = createSlice({
           return;
         }
 
-        const typedToAdd = typed === 'spacebar' ? ' ' : typed;
+        const typedToAdd = typed === "spacebar" ? " " : typed;
 
         if (state.caretShift === 0) {
           state.wordToSubmit += typedToAdd;
@@ -748,74 +849,89 @@ const gameSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(resetEasterDays.pending, (state) => {
-      state.easterEggDays = {};
-    }).addCase(resetEasterDays.fulfilled, (state, action) => {
-      const {
-        lang,
-        easterEggDays,
-      } = action.payload;
+    builder
+      .addCase(resetEasterDays.pending, (state) => {
+        state.easterEggDays = {};
+      })
+      .addCase(resetEasterDays.fulfilled, (state, action) => {
+        const { lang, easterEggDays } = action.payload;
 
-      if (state.language === lang) {
-        state.easterEggDays = easterEggDays;
-      }
-    }).addCase(resetEasterDays.rejected, (state) => {
-      state.easterEggDays = {};
-    }).addCase(submitAnswer.fulfilled, (state, action) => {
-      state.isProcessing = false;
-
-      const { isError } = action.payload;
-
-      if (isError) {
-        const { type } = action.payload;
-
-        if (type === SUBMIT_ERRORS.HAS_SPACE) {
-          state.wordToSubmit = state.wordToSubmit.replaceAll(' ', '');
-          state.caretShift = 0;
-
-          return;
+        if (state.language === lang) {
+          state.easterEggDays = easterEggDays;
         }
+      })
+      .addCase(resetEasterDays.rejected, (state) => {
+        state.easterEggDays = {};
+      })
+      .addCase(submitAnswer.fulfilled, (state, action) => {
+        state.isProcessing = false;
 
-        if (type === SUBMIT_ERRORS.WORD_DOES_NOT_EXIST) {
-          if (!state.rejectedWords.includes(state.wordToSubmit)) {
-            state.rejectedWords.push(state.wordToSubmit);
+        const { isError } = action.payload;
+
+        if (isError) {
+          const { type } = action.payload;
+
+          if (type === SUBMIT_ERRORS.HAS_SPACE) {
+            state.wordToSubmit = state.wordToSubmit.replaceAll(" ", "");
+            state.caretShift = 0;
+
+            return;
+          }
+
+          if (type === SUBMIT_ERRORS.WORD_DOES_NOT_EXIST) {
+            if (!state.rejectedWords.includes(state.wordToSubmit)) {
+              state.rejectedWords.push(state.wordToSubmit);
+            }
+
+            return;
           }
 
           return;
         }
 
-        return;
-      }
+        const {
+          isWon,
+          affixes = [],
+          word,
+          wordLetters,
+          flatAffixes,
+        } = action.payload as WordReport;
 
-      const {
-        isWon, affixes = [], word, wordLetters, flatAffixes,
-      } = action.payload as WordReport;
+        if (isWon) {
+          state.status = GameStatus.Won;
+        }
 
-      if (isWon) {
-        state.status = GameStatus.Won;
-      }
+        if (flatAffixes) {
+          state.flatAffixes = mergeFlatAffixes(state.flatAffixes, flatAffixes);
+        }
 
-      if (flatAffixes) {
-        state.flatAffixes = mergeFlatAffixes(state.flatAffixes, flatAffixes);
-      }
+        state.wordToSubmit = "";
+        state.caretShift = 0;
 
-      state.wordToSubmit = '';
-      state.caretShift = 0;
+        state.letters = {
+          correct: mergeLettersData(
+            state.letters.correct,
+            wordLetters?.correct,
+          ),
+          incorrect: mergeLettersData(
+            state.letters.incorrect,
+            wordLetters?.incorrect,
+            { isIncorrect: true },
+          ),
+          position: mergeLettersData(
+            state.letters.position,
+            wordLetters?.position,
+          ),
+        };
 
-      state.letters = {
-        correct: mergeLettersData(state.letters.correct, wordLetters?.correct),
-        incorrect: mergeLettersData(state.letters.incorrect, wordLetters?.incorrect, { isIncorrect: true }),
-        position: mergeLettersData(state.letters.position, wordLetters?.position),
-      };
+        if (word.length > WORD_IS_CONSIDER_LONG_AFTER_X_LETTERS) {
+          state.hasLongGuesses = true;
+        }
 
-      if (word.length > WORD_IS_CONSIDER_LONG_AFTER_X_LETTERS) {
-        state.hasLongGuesses = true;
-      }
+        state.guesses.push({ word, affixes });
 
-      state.guesses.push({ word, affixes });
-
-      updatePassedTimeInState(state);
-    })
+        updatePassedTimeInState(state);
+      })
       .addCase(submitAnswer.rejected, (state) => {
         state.isProcessing = false;
       })
@@ -823,7 +939,7 @@ const gameSlice = createSlice({
         state.status = GameStatus.Lost;
       })
       .addCase(loseGame.rejected, () => {
-      //
+        //
       })
       .addCase(loadGame.pending, (state) => {
         state.isLoadingGame = true;
@@ -832,7 +948,7 @@ const gameSlice = createSlice({
         state.isLoadingGame = false;
       })
       .addCase(restoreGameState.rejected, (state) => {
-        resetGame(state, '');
+        resetGame(state, "");
 
         state.isErrorLoading = true;
       })
@@ -849,19 +965,19 @@ const gameSlice = createSlice({
           durationMS,
           flatAffixes,
         } = action.payload as {
-          gameMode: GameMode,
-          status: GameStatus,
-          results: WordReport[],
-          rejectedWords: string[],
-          easterEggDays: EasterDays,
-          wordToGuess: string,
-          wordsLetters: UsedLettersByType,
-          lastUpdateTime: number,
-          durationMS: number,
-          flatAffixes: FlatAffixes,
+          gameMode: GameMode;
+          status: GameStatus;
+          results: WordReport[];
+          rejectedWords: string[];
+          easterEggDays: EasterDays;
+          wordToGuess: string;
+          wordsLetters: UsedLettersByType;
+          lastUpdateTime: number;
+          durationMS: number;
+          flatAffixes: FlatAffixes;
         };
 
-        const guesses = results.map(({ word = '', affixes = [] }) => ({
+        const guesses = results.map(({ word = "", affixes = [] }) => ({
           word,
           affixes,
         }));
@@ -876,7 +992,9 @@ const gameSlice = createSlice({
         state.guesses = guesses;
         state.rejectedWords = rejectedWords;
         state.easterEggDays = easterEggDays;
-        state.hasLongGuesses = guesses.some(({ word }) => word.length > WORD_IS_CONSIDER_LONG_AFTER_X_LETTERS);
+        state.hasLongGuesses = guesses.some(
+          ({ word }) => word.length > WORD_IS_CONSIDER_LONG_AFTER_X_LETTERS,
+        );
         state.lastUpdateTime = lastUpdateTime;
         state.durationMS = durationMS;
         state.isErrorLoading = false;

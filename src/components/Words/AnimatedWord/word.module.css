@@ -19,9 +19,9 @@
   --size: min(42px, 8vw);
   --font-size: min(24px, 5vw);
   --radius: 21px;
-  --duration: 0.15s;
+  --duration: 0.3s;
   /* Pause between the shape change and the color change */
-  --delay: 0.1s;
+  --delay: 0.15s;
   --shape-delay: calc(var(--duration) + var(--delay));
   --color-delay: 0s;
   /* Outline of letters is switched instantly while the colored affix covers it */
