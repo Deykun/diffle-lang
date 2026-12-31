@@ -1,0 +1,243 @@
+{
+	"all": {
+		"best": {
+			"word": "somme",
+			"letters": 30
+		},
+		"worst": {
+			"word": "langage",
+			"letters": 67
+		},
+		"totalWords": {
+			"6": 1,
+			"10": 1,
+			"13": 1,
+			"17": 1
+		},
+		"totalLetters": {
+			"30": 1,
+			"46": 1,
+			"56": 1,
+			"67": 1
+		},
+		"gamesPlayed": 4,
+		"medianWords": 11.5,
+		"medianLetters": 51
+	},
+	"activePlayers": 1,
+	"byUser": {
+		"Felonious_Gru": {
+			"results": {
+				"6": {
+					"best": {
+						"word": "somme",
+						"letters": 30
+					},
+					"worst": {
+						"word": "langage",
+						"letters": 67
+					},
+					"totalWords": {
+						"6": 1,
+						"17": 1
+					},
+					"totalLetters": {
+						"30": 1,
+						"67": 1
+					},
+					"gamesPlayed": 2,
+					"medianWords": 11.5,
+					"medianLetters": 48.5
+				},
+				"12": {
+					"best": {
+						"word": "immense",
+						"letters": 46
+					},
+					"worst": {
+						"word": "bordeaux",
+						"letters": 56
+					},
+					"totalWords": {
+						"10": 1,
+						"13": 1
+					},
+					"totalLetters": {
+						"46": 1,
+						"56": 1
+					},
+					"gamesPlayed": 2,
+					"medianWords": 11.5,
+					"medianLetters": 51
+				},
+				"year": {
+					"best": {
+						"word": "somme",
+						"letters": 30
+					},
+					"worst": {
+						"word": "langage",
+						"letters": 67
+					},
+					"totalWords": {
+						"6": 1,
+						"10": 1,
+						"13": 1,
+						"17": 1
+					},
+					"totalLetters": {
+						"30": 1,
+						"46": 1,
+						"56": 1,
+						"67": 1
+					},
+					"gamesPlayed": 4,
+					"medianWords": 11.5,
+					"medianLetters": 51
+				}
+			},
+			"dates": {
+				"2": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"6": [
+					"05.06.2026",
+					"07.06.2026"
+				],
+				"12": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"year": [
+					"05.06.2026",
+					"07.06.2026",
+					"19.12.2026",
+					"27.12.2026"
+				]
+			},
+			"worstDates": {
+				"2": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"6": [
+					"05.06.2026",
+					"07.06.2026"
+				],
+				"12": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"year": [
+					"05.06.2026",
+					"07.06.2026",
+					"19.12.2026",
+					"27.12.2026"
+				]
+			}
+		}
+	},
+	"wordsByDates": {
+		"27.12.2026": "bordeaux",
+		"19.12.2026": "immense",
+		"07.06.2026": "langage",
+		"05.06.2026": "somme"
+	},
+	"datesByWords": {
+		"bordeaux": "27.12.2026",
+		"immense": "19.12.2026",
+		"langage": "07.06.2026",
+		"somme": "05.06.2026"
+	},
+	"rankByWords": {
+		"somme": {
+			"best": {
+				"word": "somme",
+				"letters": 30
+			},
+			"worst": {
+				"word": "somme",
+				"letters": 30
+			},
+			"totalWords": {
+				"6": 1
+			},
+			"totalLetters": {
+				"30": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 6,
+			"medianLetters": 30
+		},
+		"langage": {
+			"best": {
+				"word": "langage",
+				"letters": 67
+			},
+			"worst": {
+				"word": "langage",
+				"letters": 67
+			},
+			"totalWords": {
+				"17": 1
+			},
+			"totalLetters": {
+				"67": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 17,
+			"medianLetters": 67
+		},
+		"immense": {
+			"best": {
+				"word": "immense",
+				"letters": 46
+			},
+			"worst": {
+				"word": "immense",
+				"letters": 46
+			},
+			"totalWords": {
+				"10": 1
+			},
+			"totalLetters": {
+				"46": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 10,
+			"medianLetters": 46
+		},
+		"bordeaux": {
+			"best": {
+				"word": "bordeaux",
+				"letters": 56
+			},
+			"worst": {
+				"word": "bordeaux",
+				"letters": 56
+			},
+			"totalWords": {
+				"13": 1
+			},
+			"totalLetters": {
+				"56": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 13,
+			"medianLetters": 56
+		}
+	},
+	"hardestWords": [
+		"langage",
+		"bordeaux",
+		"immense",
+		"somme"
+	],
+	"bestWords": [
+		"somme",
+		"immense",
+		"bordeaux",
+		"langage"
+	]
+}
