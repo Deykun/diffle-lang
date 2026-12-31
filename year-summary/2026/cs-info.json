@@ -1,0 +1,175 @@
+{
+	"all": {
+		"best": {
+			"word": "spojka",
+			"letters": 36
+		},
+		"worst": {
+			"word": "tekutý",
+			"letters": 44
+		},
+		"totalWords": {
+			"9": 1,
+			"10": 1
+		},
+		"totalLetters": {
+			"36": 1,
+			"44": 1
+		},
+		"gamesPlayed": 2,
+		"medianWords": 9.5,
+		"medianLetters": 40
+	},
+	"activePlayers": 1,
+	"byUser": {
+		"Felonious_Gru": {
+			"results": {
+				"6": {
+					"best": {
+						"word": "tekutý",
+						"letters": 44
+					},
+					"worst": {
+						"word": "tekutý",
+						"letters": 44
+					},
+					"totalWords": {
+						"10": 1
+					},
+					"totalLetters": {
+						"44": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 10,
+					"medianLetters": 44
+				},
+				"12": {
+					"best": {
+						"word": "spojka",
+						"letters": 36
+					},
+					"worst": {
+						"word": "spojka",
+						"letters": 36
+					},
+					"totalWords": {
+						"9": 1
+					},
+					"totalLetters": {
+						"36": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 9,
+					"medianLetters": 36
+				},
+				"year": {
+					"best": {
+						"word": "spojka",
+						"letters": 36
+					},
+					"worst": {
+						"word": "tekutý",
+						"letters": 44
+					},
+					"totalWords": {
+						"9": 1,
+						"10": 1
+					},
+					"totalLetters": {
+						"36": 1,
+						"44": 1
+					},
+					"gamesPlayed": 2,
+					"medianWords": 9.5,
+					"medianLetters": 40
+				}
+			},
+			"dates": {
+				"2": [
+					"19.12.2026"
+				],
+				"6": [
+					"08.06.2026"
+				],
+				"12": [
+					"19.12.2026"
+				],
+				"year": [
+					"19.12.2026",
+					"08.06.2026"
+				]
+			},
+			"worstDates": {
+				"2": [
+					"19.12.2026"
+				],
+				"6": [
+					"08.06.2026"
+				],
+				"12": [
+					"19.12.2026"
+				],
+				"year": [
+					"19.12.2026",
+					"08.06.2026"
+				]
+			}
+		}
+	},
+	"wordsByDates": {
+		"19.12.2026": "spojka",
+		"08.06.2026": "tekutý"
+	},
+	"datesByWords": {
+		"spojka": "19.12.2026",
+		"tekutý": "08.06.2026"
+	},
+	"rankByWords": {
+		"spojka": {
+			"best": {
+				"word": "spojka",
+				"letters": 36
+			},
+			"worst": {
+				"word": "spojka",
+				"letters": 36
+			},
+			"totalWords": {
+				"9": 1
+			},
+			"totalLetters": {
+				"36": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 9,
+			"medianLetters": 36
+		},
+		"tekutý": {
+			"best": {
+				"word": "tekutý",
+				"letters": 44
+			},
+			"worst": {
+				"word": "tekutý",
+				"letters": 44
+			},
+			"totalWords": {
+				"10": 1
+			},
+			"totalLetters": {
+				"44": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 10,
+			"medianLetters": 44
+		}
+	},
+	"hardestWords": [
+		"tekutý",
+		"spojka"
+	],
+	"bestWords": [
+		"spojka",
+		"tekutý"
+	]
+}

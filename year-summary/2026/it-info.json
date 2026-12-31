@@ -1,0 +1,410 @@
+{
+	"all": {
+		"best": {
+			"word": "ergonomia",
+			"letters": 35
+		},
+		"worst": {
+			"word": "ritornare",
+			"letters": 75
+		},
+		"totalWords": {
+			"5": 1,
+			"6": 2,
+			"7": 1,
+			"9": 1,
+			"10": 1,
+			"11": 1,
+			"12": 1
+		},
+		"totalLetters": {
+			"35": 1,
+			"36": 2,
+			"37": 1,
+			"40": 1,
+			"45": 1,
+			"63": 1,
+			"75": 1
+		},
+		"gamesPlayed": 8,
+		"medianWords": 8,
+		"medianLetters": 38.5
+	},
+	"activePlayers": 2,
+	"byUser": {
+		"Felonious_Gru": {
+			"results": {
+				"6": {
+					"best": {
+						"word": "ergonomia",
+						"letters": 35
+					},
+					"worst": {
+						"word": "piangere",
+						"letters": 37
+					},
+					"totalWords": {
+						"5": 1,
+						"7": 1
+					},
+					"totalLetters": {
+						"35": 1,
+						"37": 1
+					},
+					"gamesPlayed": 2,
+					"medianWords": 6,
+					"medianLetters": 36
+				},
+				"7": {
+					"best": {
+						"word": "governo",
+						"letters": 36
+					},
+					"worst": {
+						"word": "governo",
+						"letters": 36
+					},
+					"totalWords": {
+						"6": 1
+					},
+					"totalLetters": {
+						"36": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 6,
+					"medianLetters": 36
+				},
+				"10": {
+					"best": {
+						"word": "ogiva",
+						"letters": 40
+					},
+					"worst": {
+						"word": "ogiva",
+						"letters": 40
+					},
+					"totalWords": {
+						"9": 1
+					},
+					"totalLetters": {
+						"40": 1
+					},
+					"gamesPlayed": 1,
+					"medianWords": 9,
+					"medianLetters": 40
+				},
+				"12": {
+					"best": {
+						"word": "ungherese",
+						"letters": 63
+					},
+					"worst": {
+						"word": "ritornare",
+						"letters": 75
+					},
+					"totalWords": {
+						"11": 1,
+						"12": 1
+					},
+					"totalLetters": {
+						"63": 1,
+						"75": 1
+					},
+					"gamesPlayed": 2,
+					"medianWords": 11.5,
+					"medianLetters": 69
+				},
+				"year": {
+					"best": {
+						"word": "ergonomia",
+						"letters": 35
+					},
+					"worst": {
+						"word": "ritornare",
+						"letters": 75
+					},
+					"totalWords": {
+						"5": 1,
+						"6": 1,
+						"7": 1,
+						"9": 1,
+						"11": 1,
+						"12": 1
+					},
+					"totalLetters": {
+						"35": 1,
+						"36": 1,
+						"37": 1,
+						"40": 1,
+						"63": 1,
+						"75": 1
+					},
+					"gamesPlayed": 6,
+					"medianWords": 8,
+					"medianLetters": 38.5
+				}
+			},
+			"dates": {
+				"2": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"6": [
+					"05.06.2026",
+					"08.06.2026"
+				],
+				"7": [
+					"04.07.2026"
+				],
+				"10": [
+					"19.10.2026"
+				],
+				"12": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"year": [
+					"04.07.2026",
+					"05.06.2026",
+					"19.10.2026",
+					"19.12.2026",
+					"27.12.2026",
+					"08.06.2026"
+				]
+			},
+			"worstDates": {
+				"2": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"7": [
+					"04.07.2026"
+				],
+				"10": [
+					"19.10.2026"
+				],
+				"12": [
+					"19.12.2026",
+					"27.12.2026"
+				],
+				"year": [
+					"04.07.2026",
+					"19.10.2026",
+					"19.12.2026",
+					"27.12.2026"
+				]
+			}
+		},
+		"cosbymzjadla": {
+			"results": {
+				"6": {
+					"best": {
+						"word": "ergonomia",
+						"letters": 36
+					},
+					"worst": {
+						"word": "piangere",
+						"letters": 45
+					},
+					"totalWords": {
+						"6": 1,
+						"10": 1
+					},
+					"totalLetters": {
+						"36": 1,
+						"45": 1
+					},
+					"gamesPlayed": 2,
+					"medianWords": 8,
+					"medianLetters": 40.5
+				},
+				"year": {
+					"best": {
+						"word": "ergonomia",
+						"letters": 36
+					},
+					"worst": {
+						"word": "piangere",
+						"letters": 45
+					},
+					"totalWords": {
+						"6": 1,
+						"10": 1
+					},
+					"totalLetters": {
+						"36": 1,
+						"45": 1
+					},
+					"gamesPlayed": 2,
+					"medianWords": 8,
+					"medianLetters": 40.5
+				}
+			},
+			"dates": {
+				"year": []
+			},
+			"worstDates": {
+				"6": [
+					"05.06.2026",
+					"08.06.2026"
+				],
+				"year": [
+					"05.06.2026",
+					"08.06.2026"
+				]
+			}
+		}
+	},
+	"wordsByDates": {
+		"27.12.2026": "ritornare",
+		"19.12.2026": "ungherese",
+		"19.10.2026": "ogiva",
+		"04.07.2026": "governo",
+		"08.06.2026": "ergonomia",
+		"05.06.2026": "piangere"
+	},
+	"datesByWords": {
+		"ritornare": "27.12.2026",
+		"ungherese": "19.12.2026",
+		"ogiva": "19.10.2026",
+		"governo": "04.07.2026",
+		"ergonomia": "08.06.2026",
+		"piangere": "05.06.2026"
+	},
+	"rankByWords": {
+		"governo": {
+			"best": {
+				"word": "governo",
+				"letters": 36
+			},
+			"worst": {
+				"word": "governo",
+				"letters": 36
+			},
+			"totalWords": {
+				"6": 1
+			},
+			"totalLetters": {
+				"36": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 6,
+			"medianLetters": 36
+		},
+		"piangere": {
+			"best": {
+				"word": "piangere",
+				"letters": 37
+			},
+			"worst": {
+				"word": "piangere",
+				"letters": 45
+			},
+			"totalWords": {
+				"7": 1,
+				"10": 1
+			},
+			"totalLetters": {
+				"37": 1,
+				"45": 1
+			},
+			"gamesPlayed": 2,
+			"medianWords": 8.5,
+			"medianLetters": 41
+		},
+		"ogiva": {
+			"best": {
+				"word": "ogiva",
+				"letters": 40
+			},
+			"worst": {
+				"word": "ogiva",
+				"letters": 40
+			},
+			"totalWords": {
+				"9": 1
+			},
+			"totalLetters": {
+				"40": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 9,
+			"medianLetters": 40
+		},
+		"ungherese": {
+			"best": {
+				"word": "ungherese",
+				"letters": 63
+			},
+			"worst": {
+				"word": "ungherese",
+				"letters": 63
+			},
+			"totalWords": {
+				"12": 1
+			},
+			"totalLetters": {
+				"63": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 12,
+			"medianLetters": 63
+		},
+		"ritornare": {
+			"best": {
+				"word": "ritornare",
+				"letters": 75
+			},
+			"worst": {
+				"word": "ritornare",
+				"letters": 75
+			},
+			"totalWords": {
+				"11": 1
+			},
+			"totalLetters": {
+				"75": 1
+			},
+			"gamesPlayed": 1,
+			"medianWords": 11,
+			"medianLetters": 75
+		},
+		"ergonomia": {
+			"best": {
+				"word": "ergonomia",
+				"letters": 35
+			},
+			"worst": {
+				"word": "ergonomia",
+				"letters": 36
+			},
+			"totalWords": {
+				"5": 1,
+				"6": 1
+			},
+			"totalLetters": {
+				"35": 1,
+				"36": 1
+			},
+			"gamesPlayed": 2,
+			"medianWords": 5.5,
+			"medianLetters": 35.5
+		}
+	},
+	"hardestWords": [
+		"ritornare",
+		"ungherese",
+		"piangere",
+		"ogiva",
+		"governo",
+		"ergonomia"
+	],
+	"bestWords": [
+		"ergonomia",
+		"governo",
+		"ogiva",
+		"piangere",
+		"ungherese",
+		"ritornare"
+	]
+}
